@@ -5,7 +5,7 @@
   "course": "Fusion Physics",
   "author": "Christopher Albert",
   "aspect": 1.414285714286938,
-  "pdf": "deck.pdf?v=5a0a64f5b4cb02d5",
+  "pdf": "deck.pdf?v=74c04c61ca83bf87",
   "pages": [
     {
       "src": "page-01.svg?v=d88fe0a72c384221",
@@ -13,7 +13,7 @@
       "background": "light"
     },
     {
-      "src": "page-02.svg?v=39821adcd7f7a14b",
+      "src": "page-02.svg?v=69fb1dba20765a7b",
       "kind": "static",
       "background": "light"
     },
@@ -23,12 +23,12 @@
       "background": "light"
     },
     {
-      "src": "page-04.svg?v=a23a99a82a40c912",
+      "src": "page-04.svg?v=21ffb6c0a5d3a7aa",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-05.svg?v=f325fe0aeaa48fb9",
+      "src": "page-05.svg?v=3b683b10145246b0",
       "kind": "static",
       "background": "light"
     },
@@ -38,7 +38,7 @@
       "background": "light"
     },
     {
-      "src": "page-07.svg?v=f9676ea7856703c7",
+      "src": "page-07.svg?v=fc7cd0e19e52d72c",
       "kind": "static",
       "background": "light"
     },
@@ -55,7 +55,7 @@
       }
     },
     {
-      "src": "page-09.svg?v=eace7a6bba1229a3",
+      "src": "page-09.svg?v=2c51bb5daa45b0de",
       "kind": "static",
       "background": "light"
     },
@@ -65,7 +65,7 @@
       "background": "light"
     },
     {
-      "src": "page-11.svg?v=9cbd28e6ad88d8f7",
+      "src": "page-11.svg?v=1df00560dde0a11f",
       "kind": "static",
       "background": "light"
     }

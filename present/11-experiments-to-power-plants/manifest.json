@@ -1,0 +1,224 @@
+{
+  "stem": "11-experiments-to-power-plants",
+  "chapter": 11,
+  "title": "From experiments to power plants",
+  "course": "Fusion Physics",
+  "author": "Christopher Albert",
+  "aspect": 1.414285714286938,
+  "pdf": "deck.pdf?v=48a9eab6e93d04ed",
+  "pages": [
+    {
+      "src": "page-01.svg?v=fcb62bfb0fec3512",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-02.svg?v=4e47d987df8d4714",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-03.svg?v=1017c90506d8f66f",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-04.svg?v=704dcb15b1aac617",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-05.svg?v=b1924a44f9bf51ff",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-06.svg?v=56be8566b13e89f5",
+      "kind": "widget",
+      "background": "light",
+      "widget": "../../notebooks/slide-operating.html?v=c76694eeaa5ee9e3",
+      "region": {
+        "x": 0.06734006734006734,
+        "y": 0.09523809523809523,
+        "w": 0.8653198653198653,
+        "h": 0.8095238095238095
+      }
+    },
+    {
+      "src": "page-07.svg?v=3c5cf53cd6c4b3bf",
+      "kind": "widget",
+      "background": "light",
+      "widget": "../../notebooks/slide-disruption.html?v=2fa71d1198795bbd",
+      "region": {
+        "x": 0.06734006734006734,
+        "y": 0.09523809523809523,
+        "w": 0.8653198653198653,
+        "h": 0.8095238095238095
+      }
+    },
+    {
+      "src": "page-08.svg?v=609080ad7c6c024e",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-09.svg?v=65c8ce13672ca72d",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-10.svg?v=b7783141ab43da56",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-11.svg?v=a39de20badbbc97d",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-12.svg?v=6984649c2ac2c76d",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-13.svg?v=0fb1a8e1ee7da66f",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-14.svg?v=077e262d9de76d61",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-15.svg?v=af3abcba7459ea6d",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-16.svg?v=5e2bc7c2b2d753d7",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-17.svg?v=4d81f34fbda15d58",
+      "kind": "widget",
+      "background": "light",
+      "widget": "../../notebooks/slide-sizing.html?v=e4349a4684e99a92",
+      "region": {
+        "x": 0.06734006734006734,
+        "y": 0.09523809523809523,
+        "w": 0.8653198653198653,
+        "h": 0.8095238095238095
+      }
+    },
+    {
+      "src": "page-18.svg?v=0569c06164561113",
+      "kind": "widget",
+      "background": "light",
+      "widget": "../../notebooks/slide-popcon.html?v=72f0d61662c9c1a8",
+      "region": {
+        "x": 0.06734006734006734,
+        "y": 0.09523809523809523,
+        "w": 0.8653198653198653,
+        "h": 0.8095238095238095
+      }
+    },
+    {
+      "src": "page-19.svg?v=bc9ca1d190f74615",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-20.svg?v=a5589b4a3c519a52",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-21.svg?v=30c75ee4828ea8cc",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-22.svg?v=f2753a68f3c59527",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-23.svg?v=298362b17ed175c1",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-24.svg?v=b265f9982d5454dd",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-25.svg?v=1a9c030ebf0fb035",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-26.svg?v=5570c8e5c1411f63",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-27.svg?v=11d85b981a31f2fe",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-28.svg?v=e7999ae7ec7c1d3e",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-29.svg?v=2bccc1cdd7c57bd1",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-30.svg?v=bd15e96c7cc036c4",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-31.svg?v=7c7895c1e882ddaf",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-32.svg?v=7b030a79a8ee00e3",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-33.svg?v=dc26801ede7678a7",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-34.svg?v=e741378e48a3bdc5",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-35.svg?v=2c0866a4a07ec845",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-36.svg?v=dcc865b6d068231e",
+      "kind": "static",
+      "background": "light"
+    },
+    {
+      "src": "page-37.svg?v=ed46ad1189fa8a99",
+      "kind": "static",
+      "background": "light"
+    }
+  ]
+}

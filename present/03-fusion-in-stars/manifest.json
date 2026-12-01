@@ -5,7 +5,7 @@
   "course": "Fusion Physics",
   "author": "Christopher Albert",
   "aspect": 1.414285714286938,
-  "pdf": "deck.pdf?v=02716df1f02eb858",
+  "pdf": "deck.pdf?v=f251afdd4d79196b",
   "pages": [
     {
       "src": "page-01.svg?v=ee8678b880c42639",
@@ -106,7 +106,7 @@
       "src": "page-20.svg?v=120a256fd200e71f",
       "kind": "widget",
       "background": "light",
-      "widget": "../../notebooks/slide-kelvin.html?v=76513f4495fb9399",
+      "widget": "../../notebooks/slide-kelvin.html?v=5dc9b8dc5a2a87b8",
       "region": {
         "x": 0.06734006734006734,
         "y": 0.19047619047619047,
@@ -143,7 +143,7 @@
       "src": "page-26.svg?v=792b5e5467a4c4a0",
       "kind": "widget",
       "background": "light",
-      "widget": "../../notebooks/slide-isochron.html?v=c6814236d8cf1f10",
+      "widget": "../../notebooks/slide-isochron.html?v=a23c90f54cf71f31",
       "region": {
         "x": 0.06734006734006734,
         "y": 0.19047619047619047,
@@ -227,7 +227,7 @@
       "background": "light"
     },
     {
-      "src": "page-42.svg?v=2272f7310cca5f6b",
+      "src": "page-42.svg?v=2b8f82a505b1ef43",
       "kind": "static",
       "background": "light"
     },
@@ -372,7 +372,7 @@
       "src": "page-69.svg?v=d15c9d1d380c0678",
       "kind": "widget",
       "background": "light",
-      "widget": "../../notebooks/slide-binding.html?v=b29d8b518036d9f6",
+      "widget": "../../notebooks/slide-binding.html?v=e499e3716a9cd86c",
       "region": {
         "x": 0.06734006734006734,
         "y": 0.19047619047619047,
@@ -411,7 +411,7 @@
       "background": "light"
     },
     {
-      "src": "page-76.svg?v=e9fe0ab4a90d79d4",
+      "src": "page-76.svg?v=3681a766ba6b0ced",
       "kind": "static",
       "background": "light"
     },

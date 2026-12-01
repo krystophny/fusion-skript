@@ -5,7 +5,7 @@
   "course": "Fusion Physics",
   "author": "Christopher Albert",
   "aspect": 1.414285714286938,
-  "pdf": "deck.pdf?v=5aa7d63bb36dbcae",
+  "pdf": "deck.pdf?v=79e0341d8ef32dc0",
   "pages": [
     {
       "src": "page-01.svg?v=dd4712e0168aa70e",
@@ -18,12 +18,12 @@
       "background": "light"
     },
     {
-      "src": "page-03.svg?v=a620e4d145e84be0",
+      "src": "page-03.svg?v=f6ee0151984b280d",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-04.svg?v=1c867f2f43086669",
+      "src": "page-04.svg?v=1f28ed23a13bf32f",
       "kind": "static",
       "background": "light"
     },
@@ -33,17 +33,17 @@
       "background": "light"
     },
     {
-      "src": "page-06.svg?v=95288e9a7ff68316",
+      "src": "page-06.svg?v=ffd72cb88ce2f87c",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-07.svg?v=0996b3148a83b056",
+      "src": "page-07.svg?v=a9becc5cf26200b1",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-08.svg?v=1440d6a0e823f23d",
+      "src": "page-08.svg?v=14942799386227d2",
       "kind": "static",
       "background": "light"
     },
@@ -75,22 +75,22 @@
       "background": "light"
     },
     {
-      "src": "page-13.svg?v=2917c6182d934bb6",
+      "src": "page-13.svg?v=4b76b79a68fc32f1",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-14.svg?v=b1f9d2e7892ad367",
+      "src": "page-14.svg?v=2b5dcae164ab608c",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-15.svg?v=62b6f750eddb659a",
+      "src": "page-15.svg?v=6654a1e5f853f0ce",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-16.svg?v=e5f8371dbaeef726",
+      "src": "page-16.svg?v=82bcf9b6b21f05ff",
       "kind": "static",
       "background": "light"
     },
@@ -100,27 +100,27 @@
       "background": "light"
     },
     {
-      "src": "page-18.svg?v=0dfd390c1c37016c",
+      "src": "page-18.svg?v=0c96c05d894b0556",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-19.svg?v=30ccb997e08aa947",
+      "src": "page-19.svg?v=204b921f850be00a",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-20.svg?v=e0f2f69a506dbc74",
+      "src": "page-20.svg?v=c046e9587c746bcf",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-21.svg?v=c7e19b3df3d781c4",
+      "src": "page-21.svg?v=7d64f990f74132fe",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-22.svg?v=e935fe6022ef2e7f",
+      "src": "page-22.svg?v=143e03bf2bc82468",
       "kind": "static",
       "background": "light"
     },
@@ -130,37 +130,37 @@
       "background": "light"
     },
     {
-      "src": "page-24.svg?v=801f87026560e3a8",
+      "src": "page-24.svg?v=d135244d63941c28",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-25.svg?v=ba9e5fa09e29853c",
+      "src": "page-25.svg?v=8eba47dd5d1a0174",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-26.svg?v=fbfbb81fd24b8693",
+      "src": "page-26.svg?v=a559943b3252c09c",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-27.svg?v=9371f77eb9cb4438",
+      "src": "page-27.svg?v=611299ad6de2eec0",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-28.svg?v=3a18ce8be4880fc3",
+      "src": "page-28.svg?v=e6c4129063f61e27",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-29.svg?v=5db02067f8154368",
+      "src": "page-29.svg?v=f95b8618cf7aa499",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-30.svg?v=9075eedd2c47c872",
+      "src": "page-30.svg?v=756b1124c37e2be6",
       "kind": "static",
       "background": "light"
     },
@@ -170,7 +170,7 @@
       "background": "light"
     },
     {
-      "src": "page-32.svg?v=6a12b2ac4653806b",
+      "src": "page-32.svg?v=197fe59d763e2e12",
       "kind": "static",
       "background": "light"
     },
@@ -236,27 +236,27 @@
       }
     },
     {
-      "src": "page-41.svg?v=3aca495e66a7decb",
+      "src": "page-41.svg?v=3e0014ef7a2cf628",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-42.svg?v=17c93cf54ae0f692",
+      "src": "page-42.svg?v=8ce483ddf7b96811",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-43.svg?v=c4b7038625dd4cd6",
+      "src": "page-43.svg?v=f6f0d5339d534abb",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-44.svg?v=8ce464a9097371d8",
+      "src": "page-44.svg?v=625a3b6689ba7c53",
       "kind": "static",
       "background": "light"
     },
     {
-      "src": "page-45.svg?v=443d05c017b5b198",
+      "src": "page-45.svg?v=dfcdaf9cf5719e74",
       "kind": "static",
       "background": "light"
     },
@@ -276,7 +276,7 @@
       "background": "light"
     },
     {
-      "src": "page-49.svg?v=a3d5010332da5b45",
+      "src": "page-49.svg?v=87f65fe4afd7d5dd",
       "kind": "static",
       "background": "light"
     },

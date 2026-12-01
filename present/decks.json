@@ -43,6 +43,13 @@
       "title": "Magnetic confinement",
       "pages": 51,
       "cover": "05-magnetic-confinement/page-01.svg?v=dd4712e0168aa70e"
+    },
+    {
+      "stem": "11-experiments-to-power-plants",
+      "chapter": 11,
+      "title": "From experiments to power plants",
+      "pages": 37,
+      "cover": "11-experiments-to-power-plants/page-01.svg?v=fcb62bfb0fec3512"
     }
   ]
 }
