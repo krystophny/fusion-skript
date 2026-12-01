@@ -10,6 +10,7 @@ mkdir -p public/slides
 "${PYTHON:-python3}" slides/figures_reactivity.py >/dev/null
 "${PYTHON:-python3}" slides/figures_stars.py >/dev/null
 "${PYTHON:-python3}" slides/figures_power_balance.py >/dev/null
+"${PYTHON:-python3}" slides/figures_power_plants.py >/dev/null
 for source in slides/[0-9]*-*.typ; do
   [[ -f "$source" ]] || continue
   stem="$(basename "$source" .typ)"

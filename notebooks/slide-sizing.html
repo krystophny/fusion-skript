@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine size and field from confinement scaling</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inputs@0.12.0/dist/index.css">
+<link rel="stylesheet" href="./slide-widget.css">
+</head>
+<body>
+<div id="figure"></div>
+<div id="inputs"></div>
+<script type="module">
+import {Plot, Inputs, html, font, sub, readout, run} from "./widget.js";
+import {reactivity, KEV, E_FUS, E_ALPHA} from "./fusion.js";
+import {INK, MUTED, GREY, BLUE, ORANGE} from "./plotting.js";
+import rx from "./data/reactivity.json" with {type: "json"};
+
+// Same 0-D model as slide-popcon.html: parabolic profiles n ~ (1-s)^0.2, T ~ (1-s)^1 in s = rho^2,
+// pure D-T 50:50, n_e = n, T_e = T_i, no radiation; P = W/tau_E solved with tau_E = H * scaling.
+const an = 0.2, aT = 1.0, kappa = 1.7, delta = 0.33, iota = 0.9;
+const lgamma = (z) => {
+  const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+    -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  z -= 1; let x = c[0]; for (let i = 1; i < 9; i++) x += c[i] / (z + i);
+  const t = z + g + 0.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+};
+const nLine = (1 + an) * Math.sqrt(Math.PI) / 2 * Math.exp(lgamma(an + 1) - lgamma(an + 1.5));
+// <sigma v> profile average per unit n^2 at volume-averaged T (24-point midpoint rule).
+const fusAvg = (T) => {
+  let s = 0;
+  for (let k = 0; k < 24; k++) {
+    const x = (k + 0.5) / 24, nk = (1 + an) * (1 - x) ** an, Tk = Math.max(T * (1 + aT) * (1 - x) ** aT, 0.05);
+    s += nk * nk / 4 * reactivity(rx, "DT", Tk) / 24;
+  }
+  return s;
+};
+
+// Published design or machine values (B on axis in T, R in m). Approximate positions.
+const marks = {
+  tokamak: [
+    {name: "JET", B: 3.45, R: 2.96}, {name: "ITER", B: 5.3, R: 6.2}, {name: "SPARC", B: 12.2, R: 1.85},
+    {name: "ARC", B: 9.2, R: 3.3}, {name: "EU-DEMO", B: 5.86, R: 9.0},
+  ],
+  stellarator: [
+    {name: "W7-X", B: 2.5, R: 5.5}, {name: "HELIAS 5-B", B: 5.6, R: 22},
+  ],
+};
+
+function point(c, B, R, T, H, q95, fG, A, fS, fus, fDT) {
+  const a = R / A, eps = 1 / A, kap = c === "tokamak" ? kappa : 1;
+  const V = 2 * Math.PI ** 2 * R * a * a * kap;
+  const W1 = 1.5 * 2 * 1e20 * T * KEV * V / 1e6 * (1 + an) * (1 + aT) / (1 + an + aT);   // MJ per 10^20 m^-3
+  const Pf1 = 1e40 * fus * E_FUS * KEV * V / 1e6;                                         // MW per (10^20)^2
+  const solve = (n20) => {   // volume-averaged n -> loss power, tau
+    const nl19 = 10 * n20 * nLine, W = W1 * n20;
+    let A0, alpha;
+    if (c === "tokamak") {
+      const I = 5 * a * a * B / (R * q95) * (1 + kap ** 2 * (1 + 2 * delta ** 2 - 1.2 * delta ** 3)) / 2 * (1.17 - 0.65 * eps) / (1 - eps * eps) ** 2;
+      A0 = H * 0.0562 * I ** 0.93 * B ** 0.15 * nl19 ** 0.41 * R ** 1.97 * eps ** 0.58 * kap ** 0.78 * 2.5 ** 0.19;
+      alpha = 0.69;
+    } else {
+      A0 = H * 0.134 * a ** 2.28 * R ** 0.64 * nl19 ** 0.54 * B ** 0.84 * iota ** 0.41;
+      alpha = 0.61;
+    }
+    const P = (W / A0) ** (1 / (1 - alpha));
+    return {P, tau: W / P, W};
+  };
+  let n20, I = null;
+  if (c === "tokamak") {
+    I = 5 * a * a * B / (R * q95) * (1 + kap ** 2 * (1 + 2 * delta ** 2 - 1.2 * delta ** 3)) / 2 * (1.17 - 0.65 * eps) / (1 - eps * eps) ** 2;
+    n20 = fG * I / (Math.PI * a * a) / nLine;
+  } else {   // n ~ B: density limit and ECRH cut-off both rise with B; fS in 10^20 m^-3 per T
+    n20 = fS * B / nLine;
+  }
+  const s = solve(n20), Pf = Pf1 * n20 * n20 * fDT * fDT, Pa = Pf * E_ALPHA / E_FUS, Pext = s.P - Pa;
+  const beta = 2 * 4e-7 * Math.PI * 2 * s.W * 1e6 / 3 / V / (B * B);
+  const betaLim = c === "tokamak" ? 0.028 * I / (a * B) : 0.05;
+  // Stellarator density limit: Sudo n_c = 0.25 sqrt(P B / (a^2 R)) at the heating (= loss) power.
+  const dens = c === "tokamak" || n20 * nLine <= 0.25 * Math.sqrt(s.P * B / (a * a * R));
+  return {n20, I, tau: s.tau, P: s.P, Pf, Q: Pext > 0 ? Pf / Pext : Infinity, beta, ok: beta <= betaLim && dens};
+}
+
+const qColour = (q) => q === Infinity ? 1.6 : Math.log10(Math.max(q, 0.1));
+
+function draw({concept, T, H, q95, fG, fS, A, fDT}, inputs) {
+  readout(inputs.fDT, fDT.toFixed(2));
+  inputs.q95.style.display = inputs.fG.style.display = concept === "tokamak" ? "" : "none";
+  inputs.fS.style.display = concept === "tokamak" ? "none" : "";
+  readout(inputs.T, `${T.toFixed(1)} keV`);
+  readout(inputs.H, H.toFixed(2));
+  readout(inputs.q95, q95.toFixed(1));
+  readout(inputs.fG, fG.toFixed(2));
+  readout(inputs.fS, fS.toFixed(2));
+  readout(inputs.A, A.toFixed(1));
+  const c = concept;
+  const fus = fusAvg(T);
+  const Bdom = [2, 14], Rdom = [1, 30];
+  const cache = new Map();
+  const at = (B, R) => {
+    const k = `${B.toFixed(3)},${R.toFixed(3)}`;
+    if (!cache.has(k)) cache.set(k, point(c, B, R, T, H, q95, fG, A, fS, fus, fDT));
+    return cache.get(k);
+  };
+  const extent = {x1: Bdom[0], x2: Bdom[1], y1: Math.log10(Rdom[0]), y2: Math.log10(Rdom[1]), width: 96, height: 80};
+  const ev = (f) => (B, lr) => f(at(B, 10 ** lr));
+  const pts = marks[c].map((m) => ({...m, ...at(m.B, m.R)}));
+  const fmtQ = (q) => q === Infinity ? "ignited" : q < 0.1 ? "< 0.1" : q.toFixed(q < 10 ? 1 : 0);
+  return html`<div style="display:flex;gap:10px;align-items:flex-start">${sub(Plot.plot({
+    width: 620, height: 290, marginLeft: 60, marginRight: 20, marginTop: 20, marginBottom: 50, style: font,
+    x: {domain: Bdom, label: "B [T]", labelAnchor: "center", labelArrow: "none", labelOffset: 40},
+    y: {domain: [0, Math.log10(Rdom[1])], label: "R [m]", labelArrow: "none",
+        ticks: [1, 2, 5, 10, 20].map(Math.log10), tickFormat: (d) => String(Math.round(10 ** d))},
+    color: {type: "linear", domain: [-1, 1.6], range: ["#FFFFFF", "#7FB2DA"], clamp: true},
+    marks: [
+      Plot.raster({...extent, fill: ev((p) => qColour(p.Q)), imageRendering: "auto"}),
+      Plot.contour({...extent, fill: null, value: ev((p) => qColour(p.Q)), thresholds: [0, Math.log10(5), 1, 1.55], stroke: BLUE, strokeWidth: 1.6}),
+      Plot.contour({...extent, fill: null, value: ev((p) => Math.log10(p.Pf)), thresholds: [2, Math.log10(500), 3, Math.log10(3000)], stroke: ORANGE, strokeDasharray: "5,4", strokeWidth: 1.3}),
+      Plot.contour({...extent, value: ev((p) => p.ok ? 0 : 1), thresholds: [0.5], fill: "#9AA5B1", fillOpacity: 0.7, stroke: INK}),
+      Plot.dot(pts, {x: "B", y: (d) => Math.log10(d.R), r: 6, fill: "white", stroke: INK, strokeWidth: 2}),
+      Plot.text(pts, {x: "B", y: (d) => Math.log10(d.R), text: "name", dx: 9, textAnchor: "start", fill: INK}),
+      Plot.frame({stroke: GREY}),
+    ],
+  }))}
+  <div style="font-size:0.76rem;line-height:1.42;width:320px;color:${INK}">
+    ${Plot.legend({color: {type: "linear", domain: [-1, 1.6], range: ["#FFFFFF", "#7FB2DA"]}, width: 300, label: "gain Q",
+      ticks: [-1, 0, Math.log10(5), 1], tickFormat: (v) => ({"-1": "0.1", "0": "1", "1": "10"}[String(v)] ?? "5"),
+      style: {fontFamily: "'STIX Two Text', serif", fontSize: "13px"}})}
+    <div style="color:${MUTED}">blue: <i>Q</i> = 1, 5, 10, ignition · orange: <i>P</i><sub>fus</sub> = 0.1, 0.5, 1, 3 GW · grey: beyond β${c === "tokamak" ? "" : " or density"} limit</div>
+    <table style="margin-top:0.4rem;border-collapse:collapse;font-size:0.72rem">
+      <tr style="color:${MUTED}"><td></td><td>τ<sub>E</sub> [s]</td><td><i>Q</i></td><td><i>P</i><sub>fus</sub> [MW]</td></tr>
+      ${pts.map((p) => html`<tr><td>${p.name}</td><td>${p.tau.toFixed(2)}</td><td>${fmtQ(p.Q)}</td><td>${p.Pf.toFixed(0)}</td></tr>`)}
+    </table>
+    <div style="color:${MUTED};margin-top:0.4rem;font-size:0.66rem">${c === "tokamak"
+      ? html`τ<sub>E</sub> = H · IPB98(y,2); <i>I</i><sub>p</sub> from q₉₅ (κ = 1.7, δ = 0.33), n̄ = f<sub>G</sub> n<sub>G</sub>, β<sub>N</sub> ≤ 2.8`
+      : html`τ<sub>E</sub> = H · ISS04 (ι = 0.9); n̄ ∝ <i>B</i>; grey: ⟨β⟩ &gt; 5 % or n̄ above the Sudo limit`}.
+      Same settings for every machine, fixed aspect ratio, fuel dilution n<sub>DT</sub>/n<sub>e</sub>, no radiation; trends, not designs.</div>
+  </div></div>`;
+}
+
+const inputs = {
+  concept: Inputs.radio(["tokamak", "stellarator"], {value: "tokamak", label: "concept"}),
+  T: Inputs.range([4, 20], {value: 9, step: 0.5, label: html`⟨<i>k</i><sub>B</sub><i>T</i>⟩ [keV]`}),
+  H: Inputs.range([0.5, 2], {value: 1, step: 0.05, label: "H factor"}),
+  A: Inputs.range([2.5, 12], {value: 3.1, step: 0.1, label: html`<i>A</i> = <i>R</i>/<i>a</i>`}),
+  q95: Inputs.range([2.5, 5], {value: 3, step: 0.1, label: "q₉₅"}),
+  fG: Inputs.range([0.4, 1.2], {value: 0.85, step: 0.05, label: html`f<sub>G</sub> (Greenwald)`}),
+  fS: Inputs.range([0.1, 1], {value: 0.4, step: 0.02, label: html`<i>n̄</i>/<i>B</i> [10<sup>20</sup>/T]`}),
+  fDT: Inputs.range([0.6, 1], {value: 0.8, step: 0.01, label: html`<i>n</i><sub>DT</sub>/<i>n</i><sub>e</sub>`}),
+};
+// Each concept starts at its usual aspect ratio.
+inputs.concept.addEventListener("input", () => { inputs.A.value = inputs.concept.value === "tokamak" ? 3.1 : 10.5; });
+run(inputs, draw);
+</script>
+</body>
+</html>
