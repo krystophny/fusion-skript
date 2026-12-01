@@ -155,7 +155,8 @@
 
 // One numbered page. With `section` (an outline section label) the section
 // title sits at the top and the content starts at the title band.
-#let slide(section: none, title: [Credits], background: "light", body) = page(
+// `heading: false` keeps the section in the metadata but prints no title.
+#let slide(section: none, title: [Credits], background: "light", heading: true, body) = page(
   fill: if background == "dark" { black } else { white },
   foreground: if background == "dark" { context {
     place(bottom + right, dx: -margin, dy: -furniture-y,
@@ -165,8 +166,8 @@
   #set text(fill: if background == "dark" { white } else { ink })
   #repeat-marker
   #present-page(title: title, section: section, background: background)
-  #place(top + left, if section != none { section-heading(section, title: title) } else { text(size: title-size, title) })
-  #let y0 = title-band
+  #if heading { place(top + left, if section != none { section-heading(section, title: title) } else { text(size: title-size, title) }) }
+  #let y0 = if heading { title-band } else { 0mm }
   #place(top + left, dy: y0,
     block(width: text-width, height: text-height - y0, body))
 ]
@@ -232,14 +233,15 @@
 // scripts/render-widget-posters.py) linked to the published page; the
 // presenter and Slopshell lay the live page over `region` (page fractions).
 #let widget-url(name) = "https://krystophny.github.io/fusion-skript/notebooks/slide-" + name + ".html"
-#let widget-page(name, section: none, title: none) = page(foreground: page-number)[
-  #let area = (x: margin / 297mm, y: (margin + title-band) / 210mm,
-    w: text-width / 297mm, h: (text-height - title-band) / 210mm)
+#let widget-page(name, section: none, title: none, heading: true) = page(foreground: page-number)[
+  #let band = if heading { title-band } else { 0mm }
+  #let area = (x: margin / 297mm, y: (margin + band) / 210mm,
+    w: text-width / 297mm, h: (text-height - band) / 210mm)
   #present-page(kind: "widget", title: title, section: section, slug: "slide-" + name,
     widget: "notebooks/slide-" + name + ".html", region: area)
-  #place(top + left, section-heading(section, title: title))
-  #place(top + left, dy: title-band, link(widget-url(name),
-    image("/media/posters/slide-" + name + ".png", width: text-width, height: text-height - title-band,
+  #if heading { place(top + left, section-heading(section, title: title)) }
+  #place(top + left, dy: band, link(widget-url(name),
+    image("/media/posters/slide-" + name + ".png", width: text-width, height: text-height - band,
       fit: "contain", alt: "Interactive figure " + name + " at its initial slider values.")))
 ]
 

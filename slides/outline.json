@@ -24,6 +24,11 @@
       "number": 5,
       "title": "Magnetic confinement",
       "label": "magnetic-confinement"
+    },
+    {
+      "number": 11,
+      "title": "From experiments to power plants",
+      "label": "experiments-to-power-plants"
     }
   ],
   "sections": [
@@ -200,6 +205,24 @@
       "title": "Components of a tokamak and a stellarator",
       "label": "components",
       "chapter": "magnetic-confinement"
+    },
+    {
+      "number": "11.1",
+      "title": "Operating space",
+      "label": "operating-space",
+      "chapter": "experiments-to-power-plants"
+    },
+    {
+      "number": "11.2",
+      "title": "Tritium experiments and scaling",
+      "label": "dt-scaling",
+      "chapter": "experiments-to-power-plants"
+    },
+    {
+      "number": "11.3",
+      "title": "Stellarators and tokamaks",
+      "label": "stellarators",
+      "chapter": "experiments-to-power-plants"
     }
   ]
 }

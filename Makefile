@@ -17,7 +17,8 @@ DERIVATIONS := derivations/energy.py \
   derivations/chapters/ch02_fusion_reactions.py \
   derivations/chapters/ch02_reactivity.py \
   derivations/chapters/ch03_stars.py \
-  derivations/chapters/ch04_power_balance.py
+  derivations/chapters/ch04_power_balance.py \
+  derivations/chapters/ch11_scaling.py
 PLOTS := scripts/plot-ch00-teaching.py scripts/plot-electricity-costs.py
 FIGURES := $(wildcard slides/figures*.py)
 DECKS := $(wildcard slides/[0-9]*-*.typ)

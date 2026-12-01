@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating space in plasma current and density</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inputs@0.12.0/dist/index.css">
+<link rel="stylesheet" href="./slide-widget.css">
+</head>
+<body>
+<div id="figure"></div>
+<div id="inputs"></div>
+<script type="module">
+import {Plot, Inputs, html, font, sub, readout, run} from "./widget.js";
+import {INK, MUTED, GREY, BLUE, ORANGE} from "./plotting.js";
+
+// Geometry and field of each machine (m, T); delta = 0.33 for the q95 formula.
+// ITER: Doyle et al., Nucl. Fusion 47, S18 (2007); JET, ASDEX Upgrade: nominal; SPARC: Creely et al. (2020).
+const machines = {
+  "ASDEX Upgrade": {R: 1.65, a: 0.5, kappa: 1.6, B: 2.5},
+  "JET": {R: 2.96, a: 0.95, kappa: 1.7, B: 3.45},
+  "ITER": {R: 6.2, a: 2.0, kappa: 1.7, B: 5.3},
+  "SPARC": {R: 1.85, a: 0.57, kappa: 1.75, B: 12.2},
+};
+const MU0 = 4e-7 * Math.PI, KEV = 1.602176634e-16, delta = 0.33;
+// ITER q95 (Uckan): q95 = 5 a^2 B / (R I) * (1 + kappa^2 (1 + 2 delta^2 - 1.2 delta^3))/2 * (1.17 - 0.65 eps)/(1 - eps^2)^2
+const iAt = (m, q) => {
+  const e = m.a / m.R;
+  return 5 * m.a ** 2 * m.B / (m.R * q) * (1 + m.kappa ** 2 * (1 + 2 * delta ** 2 - 1.2 * delta ** 3)) / 2
+    * (1.17 - 0.65 * e) / (1 - e * e) ** 2;
+};
+
+function draw({machine, P, T, betaN}, inputs) {
+  readout(inputs.P, `${P.toFixed(0)} MW`);
+  readout(inputs.T, `${T.toFixed(1)} keV`);
+  readout(inputs.betaN, betaN.toFixed(1));
+  const m = machines[machine];
+  const S = 4 * Math.PI ** 2 * m.R * m.a * Math.sqrt((1 + m.kappa ** 2) / 2);   // plasma surface
+  const I2 = iAt(m, 2), Imax = 1.25 * I2;
+  const nG = (I) => I / (Math.PI * m.a ** 2);                                      // 10^20 m^-3
+  const nMax = 1.3 * nG(I2);
+  // Martin 2008 L-H threshold; Ryter 2014 minimum density (10^20 m^-3).
+  const pLH = (n) => 0.0488 * n ** 0.717 * m.B ** 0.803 * S ** 0.941;
+  const nMin = (I) => 0.07 * I ** 0.34 * m.B ** 0.62 * m.a ** -0.95 * (m.R / m.a) ** 0.4;
+  // Troyon: beta [%] = betaN I/(a B); beta = 4 mu0 n T / B^2 (n_e = n_i, T_e = T_i, flat).
+  const nBeta = (I) => betaN / 100 * I / (m.a * m.B) * m.B ** 2 / (4 * MU0 * T * KEV) / 1e20;
+  const regime = (n, I) => {
+    if (I > I2 || n > nG(I)) return 0;          // disruptive
+    if (n > nBeta(I)) return 1;                 // beta limit
+    if (P > pLH(n) && n > nMin(I)) return 3;    // H-mode
+    return 2;                                   // L-mode
+  };
+  const extent = {x1: 0, x2: nMax, y1: 0, y2: Imax, width: 220, height: 160};
+  const Is = Array.from({length: 101}, (_, i) => i / 100 * Imax);
+  return html`<div style="display:flex;gap:10px;align-items:flex-start">${sub(Plot.plot({
+    width: 640, height: 320, marginLeft: 60, marginRight: 20, marginTop: 20, marginBottom: 50, style: font,
+    x: {domain: [0, nMax], label: "n̄_e [10^20 m^−3]", labelAnchor: "center", labelArrow: "none", labelOffset: 40},
+    y: {domain: [0, Imax], label: "I_p [MA]", labelArrow: "none"},
+    color: {type: "ordinal", domain: [0, 1, 2, 3], range: ["#C3CAD2", "#E8D2C0", "#FFFFFF", "#CFE3F1"]},
+    marks: [
+      Plot.raster({...extent, fill: (n, I) => regime(n, I), imageRendering: "pixelated"}),
+      Plot.ruleY([I2], {stroke: INK, strokeWidth: 2}),
+      Plot.line(Is.filter((I) => I <= I2), {x: (I) => nG(I), y: (I) => I, stroke: INK, strokeWidth: 2}),
+      Plot.line(Is, {x: (I) => nBeta(I), y: (I) => I, stroke: ORANGE, strokeWidth: 1.6, strokeDasharray: "6,4", clip: true}),
+      Plot.ruleY([iAt(m, 3)], {stroke: GREY, strokeDasharray: "3,3"}),
+      Plot.text([0], {x: nMax * 0.02, y: I2, text: () => "q₉₅ = 2", dy: -10, textAnchor: "start", fill: INK}),
+      Plot.text([0], {x: nMax * 0.02, y: iAt(m, 3), text: () => "q₉₅ = 3", dy: -10, textAnchor: "start", fill: MUTED}),
+      Plot.text([0], {x: nG(I2 * 0.55), y: I2 * 0.55, text: () => "n̄ = n_G", dx: 10, textAnchor: "start", fill: INK}),
+      Plot.frame({stroke: GREY}),
+    ],
+  }))}
+  <div style="font-size:0.8rem;line-height:1.5;width:300px;color:${INK}">
+    <div><span style="background:#C3CAD2;padding:0 0.6em"></span> disruptive: q₉₅ &lt; 2 or n̄ &gt; n<sub>G</sub></div>
+    <div><span style="background:#E8D2C0;padding:0 0.6em"></span> above the β limit at this <i>T</i></div>
+    <div><span style="background:#CFE3F1;padding:0 0.6em"></span> H-mode: <i>P</i> &gt; <i>P</i><sub>LH</sub>(n̄), n̄ &gt; n̄<sub>min</sub></div>
+    <div><span style="border:1px solid ${GREY};padding:0 0.55em"></span> L-mode</div>
+    <div style="margin-top:0.7rem">${machine}: <i>R</i> = ${m.R} m, <i>a</i> = ${m.a} m, <i>B</i> = ${m.B} T<br>
+    <i>I</i><sub>p</sub>(q₉₅ = 3) = ${iAt(m, 3).toFixed(1)} MA, <i>n</i><sub>G</sub> = ${nG(iAt(m, 3)).toFixed(2)} × 10<sup>20</sup> m<sup>−3</sup><br>
+    <i>P</i><sub>LH</sub>(0.5 <i>n</i><sub>G</sub>) = ${pLH(0.5 * nG(iAt(m, 3))).toFixed(0)} MW</div>
+    <div style="color:${MUTED};margin-top:0.7rem;font-size:0.68rem">q₉₅ from the ITER shape formula (δ = 0.33); n<sub>G</sub> = I<sub>p</sub>/πa²;
+    <i>P</i><sub>LH</sub> = 0.0488 n̄<sup>0.717</sup><i>B</i><sup>0.803</sup><i>S</i><sup>0.941</sup> (Martin 2008);
+    n̄<sub>min</sub> (Ryter 2014); Troyon β with flat profiles, <i>T</i><sub>e</sub> = <i>T</i><sub>i</sub>.</div>
+  </div></div>`;
+}
+
+const inputs = {
+  machine: Inputs.select(Object.keys(machines), {value: "ITER", label: "machine"}),
+  P: Inputs.range([1, 150], {value: 73, step: 1, label: html`<i>P</i><sub>heat</sub> [MW]`}),
+  T: Inputs.range([2, 20], {value: 9, step: 0.5, label: html`<i>k</i><sub>B</sub><i>T</i> [keV]`}),
+  betaN: Inputs.range([1.5, 4], {value: 2.8, step: 0.1, label: html`<i>β</i><sub>N</sub>`}),
+};
+run(inputs, draw);
+</script>
+</body>
+</html>
