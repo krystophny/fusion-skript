@@ -23,6 +23,12 @@ the `popcon` widget left this deck; they return with transport in Chapter 7.
 Lecture 6 (17 Nov) covered pages 2–7 on the board (fluid and particle model,
 theta- and Z-pinch, sausage and kink, screw pinch with q, ZETA and the tokamak as
 the toroidal screw pinch, mirror with mu, trapped–passing boundary and loss cone).
+Lecture 7 (24 Nov) covered on the board: collisions fill the loss cone, beta, density
+and q limits, torus drift with charge separation and outward E x B, nested flux
+surfaces from grad p = j x B with p(r) and q(r), banana orbits from B ~ 1/R, the
+central solenoid as transformer (loop voltage, pulsed operation), shaping by PF coils
+(triangularity raises the beta limit), limiter, divertor, X point, SOL and LCFS.
+Shaping and banana orbits have no deck page.
 
 ## Pages
 
